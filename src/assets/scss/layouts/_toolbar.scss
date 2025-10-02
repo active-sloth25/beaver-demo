@@ -1,0 +1,10 @@
+@use "../variables";
+
+.toolbar{
+  border-radius: 0.5rem;
+  margin-top: 0.25rem;
+  margin-inline: 0.5rem;
+  border: 1px solid variables.$bg-100;
+}
+
+

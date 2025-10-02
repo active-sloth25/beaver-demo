@@ -1,0 +1,23 @@
+<div class="modal-header hstack justify-content-between bg-primary  m-2">
+    <h5 class="modal-title text-white" id="modal-basic-title">Rejection Reason</h5>
+    <app-button [icon]="'fa-solid fa-xmark text-white cross-icon'" [classList]="'border-none'"
+        (onClick)="closeModal()" />
+</div>
+
+<div class="modal-body">
+
+    <!-- <div [innerHTML]="reasonText" class="disabled p-2 rounded"></div> -->
+    <app-text-editor [name]="'editor'" [(ngModel)]="reasonText"
+        [readonly]="true"  />
+
+
+    <!-- ----- create buttons ----  -->
+    <div class="d-flex justify-content-end align-items-center gap-2 pt-2 mt-3">
+        <div class="line"></div>
+        <div class="d-flex align-items-center gap-2">
+            <app-button [label]="'Close'" [classList]="'btn-outline-danger  btn-sm w-6rem'" (onClick)="closeModal()" />
+            <!-- <app-button [label]="'Rename'" [classList]="'btn-outline-primary  btn-sm w-6rem'" (onClick)="onSubmit()"
+                [disabled]="isLoading" [showSpinner]="isLoading" /> -->
+        </div>
+    </div>
+</div>

@@ -1,0 +1,20 @@
+@if (label()) {
+<label for="input" class="pr-5 form-label mb-1 font-12 fw-semibold">{{ label() }}<span>*</span></label>
+}
+<div class="w-100">
+  @if (!readonly()) {
+  <div class="">
+    <quill-editor [(ngModel)]="value" [placeholder]="placeholder()" [styles]="{ height: '100px'}"
+      [modules]="quillConfig()" [name]="name()" (onContentChanged)="onInputChange($event)" class="w-100">
+    </quill-editor>
+  </div>
+  } @else {
+  <div class="disabled p-2 rounded" [innerHtml]="value"></div>
+  }
+</div>
+
+@if (control && control.invalid && isSubmitted()) {
+<div class="input-error">
+  {{ showErrorMessage(control, label()) }}
+</div>
+}

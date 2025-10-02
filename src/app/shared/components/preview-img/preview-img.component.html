@@ -1,0 +1,68 @@
+<div class="modal-header hstack justify-content-between bg-primary  m-2">
+    <h5 class="modal-title text-white " id="modal-basic-title">Preview</h5>
+    <app-button [icon]="'fa-solid fa-xmark text-white cross-icon'" [classList]="'border-none'"
+        (onClick)="closeModal()" />
+</div>
+
+<div class="modal-body">
+    @if (!isLoading) {
+    <ngb-carousel [interval]="0" [showNavigationArrows] = "showNav()">
+        @for (item of previewList; track $index) {
+        <ng-template ngbSlide>
+            <div class="d-flex align-items-center gap-2">
+                <span class="d-flex align-items-center">
+                    <i class="bi bi-file-earmark-text fs-3"></i>
+                    <p class="mb-0">{{item.name}}</p>
+                    @if (isPreviewLoading) {
+                    <div class="spinner-border spinner-border-sm ms-3" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    }
+                </span>
+                <div class="line"></div>
+            </div>
+            <div class="img-container d-flex justify-content-center align-items-center mx-height-px">
+                @if (isImage(item.contentType)) {
+                <div class="img-wrapper w-100 h-100 d-flex justify-content-center align-items-center">
+                    <img [src]="item.link" class="img-fluid preview-img" alt="{{ item.name }}" />
+                </div>
+
+                } @else if (isVideo(item.contentType)) {
+                <video class="img-fluid" [src]="item.link" controls></video>
+                } @else if (isPdf(item.contentType)) {
+                <!-- <iframe [src]="sanitizeUrl(item.link)" class="w-100" style="height: 500px;" frameborder="0"></iframe> -->
+
+
+                <pdf-viewer [src]="item.link" [render-text]="true" [original-size]="false"
+                    style="width: 100%; height: 500px;" (on-progress)="showSpinner(true)"
+                    (after-load-complete)="showSpinner(false)"></pdf-viewer>
+
+                } @else {
+                <div class="w-100 height-px d-flex align-items-center justify-content-center">
+                    <span class="d-flex align-items-center  justify-content-center gap-2">
+                        <i class="fa-solid fs-4 fa-expand"></i>
+                        <p class="mb-0 d-flex align-items-center flex-column">
+                            Unsupported file format
+                            <span>Download to preview</span>
+                        </p>
+                    </span>
+                </div>
+                }
+            </div>
+
+            <!-- <div class="carousel-caption">
+                    <h3 class="text-white text-truncate truncate-title">{{ item.name }}</h3>
+                </div> -->
+        </ng-template>
+        } @empty {
+        <app-no-records-img [label]="'No files found'" />
+        }
+    </ngb-carousel>
+    }@else {
+    <div class="height-px d-flex justify-content-center align-items-center">
+        <div class="spinner-border spinner-border-sm ms-3" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+    }
+</div>

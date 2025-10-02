@@ -1,0 +1,34 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      # Authenticate Docker with Amazon ECR
+      - aws ecr get-login-password --region eu-west-1 | docker login --username AWS --password-stdin 541971055918.dkr.ecr.eu-west-1.amazonaws.com
+
+      # Install Node.js dependencies
+      - npm install
+
+      # Build Angular application
+      - npm run build
+
+  build:
+    commands:
+      # Build the Docker image using the Dockerfile
+      - docker build -t active-sloth-prod-broker-fe-ecr .
+
+      # Tag the image with ECR repository URI
+      - docker tag active-sloth-prod-broker-fe-ecr:latest 541971055918.dkr.ecr.eu-west-1.amazonaws.com/active-sloth-prod-broker-fe-ecr:latest
+
+  post_build:
+    commands:
+      # Push the Docker image to Amazon ECR
+      - docker push 541971055918.dkr.ecr.eu-west-1.amazonaws.com/active-sloth-prod-broker-fe-ecr:latest
+
+      # Generate imagedefinitions.json for ECS/CodeDeploy (used in CI/CD)
+      - printf '[{"name":"broker-fe","imageUri":"541971055918.dkr.ecr.eu-west-1.amazonaws.com/active-sloth-prod-broker-fe-ecr:latest"}]' > imagedefinitions.json
+
+artifacts:
+  files:
+    # Output file required by CodeDeploy/CodePipeline
+    - imagedefinitions.json

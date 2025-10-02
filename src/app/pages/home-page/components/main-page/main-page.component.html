@@ -1,0 +1,92 @@
+<section class="vstack gap-2 pt-2 pb-5">
+
+    <!-- ---- nav actions  ---  -->
+    <div class="d-flex flex-column gap-2 ">
+        <!-- <div class="line"></div> -->
+        <ul ngbNav #nav="ngbNav" class="nav-pills d-flex align-items-center gap-2 ">
+            @for (item of navList; track $index) {
+            <li [ngbNavItem]="$index">
+                <app-button
+                    [classList]="'w-13rem ' + (isActiveFilter(item.filter) ? 'btn-primary' : 'btn-outline-primary')"
+                    [label]="item.label" />
+            </li>
+            }
+        </ul>
+        <div class="line"></div>
+    </div>
+
+    <!-- --- time cards ---  -->
+    <div class="p-2 rounded bg-grad vh-100 overflow-auto mb-5">
+        <div class="row">
+            <app-details-card class="col-4" [icon]="'fa-solid fa-clock text-primary fs-2'" [content]="currentTime"
+                [contentClass]="'fs-4'" [title]="'Current time'" [titleClass]="'fs-4 text-primary'" />
+            <app-details-card class="col-4" [icon]="'fas fa-user-shield text-primary fs-2'"
+                [content]="'No Fall detected'" [contentClass]="'fs-4'" [title]="'Restroom Falls Detection'"
+                [titleClass]="'fs-4 text-primary'" />
+            <app-details-card class="col-4" [icon]="'fas fa-smoking-ban text-primary fs-2'" [content]="'Not detected'"
+                [contentClass]="'fs-4'" [title]="'Restroom smoking detection'" [titleClass]="'fs-4 text-primary'" />
+        </div>
+        <div class="d-flex align-items-center gap-2 pe-2 py-2">
+            <img src="/images/img-1-mini.png" class="img-fluid col-6 object-fit-contain shadow-sm" />
+            <img src="/images/img-2.png" class="img-fluid col-6 object-fit-contain shadow-sm" />
+        </div>
+
+        <!-- -- table ---  -->
+        <div class="row">
+            <div class="col-6 d-flex flex-column gap-2">
+                <app-details-card class="w-100" [icon]="'fa-solid fa-clock text-primary fs-2'" [content]="currentTime"
+                    [contentClass]="'fs-4'" [title]="'Current time'" [titleClass]="'fs-4 text-primary'" />
+                <app-details-card class="w-100" [icon]="'fas fa-user-shield text-primary fs-2'"
+                    [content]="'No Fall detected'" [contentClass]="'fs-4'" [title]="'Restroom Falls Detection'"
+                    [titleClass]="'fs-4 text-primary'" />
+                <app-details-card class="w-100" [icon]="'fas fa-smoking-ban text-primary fs-2'"
+                    [content]="'Not detected'" [contentClass]="'fs-4'" [title]="'Restroom smoking detection'"
+                    [titleClass]="'fs-4 text-primary'" />
+            </div>
+
+            <div class="col-6">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Device Name</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Value</th>
+                            <th>Location</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (item of iotData; track $index) {
+                        <tr>
+                            <td>{{ item.id }}</td>
+                            <td>{{ item.deviceName }}</td>
+                            <td>{{ item.type }}</td>
+                            <td>{{ item.status }}</td>
+                            <td>{{ item.value }}</td>
+                            <td>{{ item.location }}</td>
+                        </tr>
+                        }
+                        <tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- -- charts ---  -->
+         <div class="row mb-4">
+             <div class="chart-wrapper col-6 shadow-sm">
+            <h3 class="text-primary">Sales by Month</h3>
+            <canvas id="barChart"></canvas>
+          </div>
+          
+          <div class="chart-wrapper col-6 shadow-sm">
+            <h3 class="text-primary">Assessment</h3>
+            <canvas id="radarChart"></canvas>
+          </div>
+         </div>
+
+    </div>
+</section>

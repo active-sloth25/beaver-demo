@@ -1,0 +1,28 @@
+.btn-link {
+    &:hover {
+        text-decoration: none;
+    }
+}
+
+.border-none{
+    border: none;
+}
+
+.w-6rem{
+    width: 6rem;
+}
+.w-13rem{
+    width: 13rem;
+}
+
+.btn-outline-danger{
+    &:hover {
+        color: white;
+    }
+}
+
+.btn-outline-primary{
+    &:hover {
+        color: white;
+    }
+}

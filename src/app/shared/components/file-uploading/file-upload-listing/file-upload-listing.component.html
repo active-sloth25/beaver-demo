@@ -1,0 +1,50 @@
+<table class="table">
+    <thead>
+        <tr class="table-bg-primary">
+            <th class="fw-medium font-12 w-75">
+                <span>Attachment(s)</span>
+            </th>
+            <th class="fw-medium font-12 w-25 text-center">
+                <span>Actions</span>
+            </th>
+        </tr>
+    </thead>
+    <tbody class="table-scroll-container">
+        @for (item of selectedFiles(); track $index)
+        {
+        <tr>
+            <td class="font-12">
+                @if (item) {
+                <span class="hstack gap-1 justify-content-between">
+                    <label class="file-input-wrapper">
+                        {{item?.file?.name}}
+                    </label>
+                </span>
+                }
+            </td>
+            <td>
+                <div class="d-flex align-items-center justify-content-center w-100">
+                    @if(!item.isUploading){
+                        @if (!item.isUploadComplete) {
+                            <app-button [icon]="'bi bi-trash'" [classList]="'font-12 border-none p-0'"
+                                (onClick)="deleteRow($index)" />
+                        }@else {
+                            <i class="fa-solid fa-circle-check"></i>
+                        }
+                    }@else{
+                    <div class="progress w-100" role="progressbar" aria-label="Animated striped example"
+                        aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated w-100">Uploading</div>
+                    </div>
+                    }
+                </div>
+            </td>
+        </tr>
+        }@empty {
+        <tr class="font-12">
+            <td colspan="2">No file selected</td>
+        </tr>
+        }
+
+    </tbody>
+</table>

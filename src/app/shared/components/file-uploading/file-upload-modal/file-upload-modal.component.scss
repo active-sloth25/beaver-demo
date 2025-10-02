@@ -1,0 +1,30 @@
+.modal-header{
+    padding: 0.5rem;
+}
+
+
+.error-msg{
+    font-style: italic;
+    color: var(--red-shade);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.files-section{
+    max-height: 200px;
+    overflow: scroll;
+}
+
+.selected-file-text{
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+    strong{
+        font-weight: bold;
+    }
+}
+
+.text-12{
+    font-size: 0.8rem;
+}
+

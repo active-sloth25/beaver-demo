@@ -1,0 +1,29 @@
+.main-logo {
+  background-repeat: no-repeat;
+  object-fit: contain;
+  transition: none;
+  height: 200px;
+}
+
+.container-fluid {
+  padding: calc(var(--bs-gutter-x) * 0.5);
+}
+
+.main-container {
+  width: 90%;
+  height: 90%;
+
+  @media (min-width: var(--display-md)) {
+    .main-container {
+      width: 50%;
+    }
+  }
+}
+
+.bg-grad{
+  // background: linear-gradient(135deg, #8e66ff, #00c6ff, #0072ff);
+// background: linear-gradient(135deg, #8e66ff, #4a2c8c, #1a1a40);
+background: linear-gradient(135deg, #bda7ff, #d9c7ff, #f0eaff);
+
+  // background: linear-gradient(135deg, #8e66ff, #b388ff, #d1c4ff);
+}

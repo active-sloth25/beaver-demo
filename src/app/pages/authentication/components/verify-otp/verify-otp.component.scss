@@ -1,0 +1,25 @@
+.text-hover{
+    cursor: pointer;
+    text-decoration: underline;
+    &:hover{
+        text-decoration: none;
+    }
+}
+
+.main-container {
+  width:90%;
+
+  @media (min-width: 768px) {
+    width: 50%;
+    .logo-img{
+      width: 75%;
+    }
+  }
+}
+
+.sign-up-text{
+  cursor: pointer;
+  &:hover{
+    text-decoration: underline;
+  }
+}

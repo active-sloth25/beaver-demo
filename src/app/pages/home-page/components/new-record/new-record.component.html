@@ -1,0 +1,259 @@
+<section class="vstack gap-2">
+
+    <!-- ---- header ----  -->
+    <div class="bg-primary shadow p-2 rounded">
+        <div class="bg-primary shadow p-2 rounded d-flex justify-content-between align-items-center w-100">
+            <div class="d-flex align-items-center justify-content-between">
+                <!-- @if (folderName !== 'My Files') { -->
+                <app-button [icon]="'fa-solid fa-circle-chevron-left text-white fs-3'" [classList]="'no-border'"
+                    (onClick)="navigateToListing()" [disabled]="isLoading || isLoadingReqDocs" />
+                <!-- } -->
+                <p class="text-white mb-0 fs-2">{{isEdit? 'Record Details':'Add New Record'}}</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="d-flex flex-column gap-2">
+
+        <div class="d-flex align-items-center gap-3">
+            @if (!isEdit) {
+            <div class="line"></div>
+            <app-button [label]="'Save'" [classList]="' btn-danger'" [icon]="'fa-solid fa-check'"
+                [disabled]="isLoading || isLoadingReqDocs || !recordForm.valid || !filesFormArray.valid"
+                (onClick)="onSubmit()" [showSpinner]="isLoading" />
+            }
+            @if (isEdit && !makeRecordViewOnly() && !isAdminRole()) {
+            <div class="line"></div>
+            <app-button [label]="'Update'" [classList]="' btn-primary'" [icon]="'fa-solid fa-pen-to-square'"
+                [disabled]="isLoading || isLoadingReqDocs || !recordForm.valid || !filesFormArray.valid"
+                (onClick)="onSubmit()" [showSpinner]="isLoading" />
+            }
+
+        </div>
+
+        <form [formGroup]="recordForm"
+            class="d-flex flex-column gap-2 border border-1 shadow-sm bg-white py-3 px-2 rounded">
+            <div class="d-flex align-items-center gap-3">
+                <h4 class="text-danger">Record Info.</h4>
+                <div class="line"></div>
+                
+                <!-- --- preview agreement ---  -->
+                @if (isAdminRole()) {
+                    <app-button [label]="'Agreement'" [classList]="'btn-primary btn-sm'" [icon]="'fa-solid fa-file-contract'"
+                        [disabled]="isLoading || isLoadingReqDocs" (onClick)="previewAgencyAgreement()"
+                        [showSpinner]="isLoading" />
+                }
+                @if (!isLoading || !isLoadingReqDocs) {
+                <app-badge [label]="recordDetails?.status | transformFilter"
+                    [classList]="getStatusClass(recordDetails?.status)" />
+                }
+            </div>
+            <!-- ----- input fields 1 -------  -->
+            <div class="row">
+                @if (isEdit) {
+                <div class="col">
+                    <app-input [controlName]="getFormControl('name')" [name]="'name'" [type]="'text'"
+                        [label]="'Record Title'" [placeholder]="'Enter record title'" [readOnly]="true" />
+                </div>
+                }
+                <div class="col"> <app-input [controlName]="getFormControl('email')" [name]="'email'" [type]="'email'"
+                        [label]="'Email'" [placeholder]="'Enter email'"
+                        [readOnly]="isLoading || isLoadingReqDocs || makeRecordViewOnly() || isAdminRole()" />
+                </div>
+            </div>
+            <!-- ----- input fields 2-------  -->
+            <div class="row">
+                <div class="col"> <app-input [controlName]="getFormControl('mobileNumber')" [name]="'mobileNumber'"
+                        [type]="'number'" [label]="'Mobile Number'" [placeholder]="'+99 99 9999 9999'"
+                        [separatorMask]="'+99 99 9999 9999'"
+                        [readOnly]="isLoading || isLoadingReqDocs|| makeRecordViewOnly() || isAdminRole()" /></div>
+                <div class="col"> <app-input [controlName]="getFormControl('telephone')" [name]="'telephone'"
+                        [type]="'number'" [label]="'Telephone'" [placeholder]="'+99 99 9999 9999'"
+                        [separatorMask]="'+99 99 9999 9999'"
+                        [readOnly]="isLoading || isLoadingReqDocs|| makeRecordViewOnly() || isAdminRole()" /></div>
+            </div>
+            <!-- ----- input fields 3-------  -->
+            <div class="row">
+                <div class="col"> <app-input [controlName]="getFormControl('brokerName')" [name]="'brokerName'"
+                        [type]="'text'" [label]="'Broker Name'" [placeholder]="'Enter broker name'"
+                        [readOnly]="isLoading || isLoadingReqDocs|| makeRecordViewOnly() || isAdminRole()" /></div>
+                <div class="col"> <app-input [controlName]="getFormControl('brokerNumber')" [name]="'brokerNumber'"
+                        [type]="'text'" [label]="'Broker Number'" [placeholder]="'Enter broker number'"
+                        [readOnly]="isLoading || isLoadingReqDocs|| makeRecordViewOnly() || isAdminRole()" /></div>
+            </div>
+            <!-- ----- input fields 4-------  -->
+            <div class="row">
+                <div class="col"> <app-input [controlName]="getFormControl('address')" [name]="'address'"
+                        [type]="'text-area'" [label]="'Address'" [placeholder]="'Enter address'"
+                        [readOnly]="isLoading || isLoadingReqDocs|| makeRecordViewOnly() || isAdminRole()" /></div>
+                <div class="col"> <app-input [controlName]="getFormControl('description')" [name]="'description'"
+                        [type]="'text-area'" [label]="'Description'" [placeholder]="'Enter description'"
+                        [readOnly]="isLoading || isLoadingReqDocs|| makeRecordViewOnly() || isAdminRole()" /></div>
+            </div>
+
+        </form>
+
+        <!-- ----- required files -----  -->
+        @if (recordType === RECORD_TYPES.REGISTRATION_DOCUMENTS) {
+        <form [formGroup]="recordForm">
+            <div class="d-flex flex-column gap-2 border border-1 shadow-sm bg-white py-3 px-2 rounded">
+                <div class="d-flex align-items-center gap-3">
+                    <h4 class="text-danger">Important Docs.</h4>
+                    <div class="line"></div>
+                </div>
+
+                @if (!isLoadingReqDocs) {
+                <table class="table table-bordered">
+                    <thead>
+                        <tr class="table-bg-primary">
+                            <th scope="col" class="w-75">File Name</th>
+                            <th scope="col" class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (item of filesFormArray.controls; track $index) {
+                        <tr>
+                            <td class="w-75">
+                                <label>@if (item.value?.isRequired) {<span class="text-danger">*</span>} {{
+                                    item.value?.tagName}}
+
+                                </label>
+                            </td>
+                            <td class="text-center">
+                                @if(!(item.get('isDeleting')?.value || item.get('isDownloading')?.value)){
+                                <span>
+                                    @if (item?.value?.isAlreadyUploaded) {
+                                    <span class="cursor-pointer" (click)="previewFiles(item?.value)">
+                                        {{item?.value?.file?.name}}
+                                    </span>
+                                    }@else if (isAdminRole()) {
+                                    <span class="cursor-pointer" (click)="previewFiles(item?.value)">
+                                        {{item?.value?.file?.name ?? 'No file'}}
+                                    </span>
+                                    }
+                                    @else {
+                                    <label class="file-input-wrapper">
+                                        <i class="fa-solid fa-paperclip"></i>
+                                        <span class="font-12 ms-1 attactment-text">
+                                            @if (item?.value?.file?.name)
+                                            {
+                                            {{
+                                            item?.value?.file?.name
+                                            }}
+                                            }@else {
+                                            Attach Here
+                                            }
+                                        </span>
+                                        <input type="file" (change)="onFileSelect($event, $index)"
+                                            [disabled]="isLoading || isLoadingReqDocs|| makeRecordViewOnly()">
+
+                                    </label>
+                                    }
+                                    @if ( item?.value?.file?.name) {
+                                    @if(!isAdminRole()){
+                                    <app-button [icon]="'fa-solid fa-xmark'" [classList]="'border-none'"
+                                        (onClick)="removeRequiredDoc($index,item?.value?.isAlreadyUploaded)"
+                                        [disabled]="isLoading || isLoadingReqDocs|| makeRecordViewOnly()" />
+                                    }
+                                    <!-- -- download file ---  -->
+                                    @if (item?.value?.isAlreadyUploaded) {
+                                    <app-button [icon]="'fa-solid fa-download'" [classList]="'border-none'"
+                                        (onClick)="downloadRequiredFile($index,item?.value?.fileDetails)"
+                                        [disabled]="isLoading || isLoadingReqDocs" />
+                                    }
+                                    }
+
+                                </span>
+                                }@else {
+                                <div class="spinner-border spinner-border-sm" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                }
+
+                            </td>
+                        </tr>
+
+                        }
+
+                    </tbody>
+                </table>
+                }@else {
+                <app-table-skeleton [row]="4" [column]="1" />
+                }
+
+            </div>
+        </form>
+        }
+
+
+        <!-- ---- additional doc -----  -->
+        <div class="d-flex flex-column gap-2 border border-1 shadow-sm bg-white py-3 px-2 rounded">
+            <div class="d-flex align-items-center gap-3">
+                <h4 class="text-danger">Additional Docs.</h4>
+                <div class="line"></div>
+            </div>
+            <app-file-upload [multiple]="true" (selectedFiles)="onFilesSelecting($event)"
+                [disabled]="isLoading || isLoadingReqDocs|| makeRecordViewOnly() || isAdminRole()" />
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr class="table-bg-primary">
+                        <th class="fw-medium font-12 w-75">
+                            <span>Attachment(s)</span>
+                        </th>
+                        <th class="fw-medium font-12 w-25 text-center">
+                            <span>Actions</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="table-scroll-container">
+                    @for (item of selectedFiles; track $index)
+                    {
+                    <tr>
+                        <td class="font-12">
+                            @if (item) {
+                            <span class="hstack gap-1 justify-content-between">
+                                <label class="file-input-wrapper" (click)="previewFiles(item)">
+                                    {{item?.file?.name}}
+                                </label>
+                            </span>
+                            }
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center justify-content-center w-100">
+                                @if(!(item?.isUploading || item?.fileDetails?.isDownloading)){
+                                @if (!item?.isUploadComplete) {
+                                @if(!isAdminRole()){
+                                <app-button [icon]="'bi bi-trash'" [classList]="'font-12 border-none p-0'"
+                                    (onClick)="deleteRowAttachment($index,item?.isAlreadyUploaded)"
+                                    [disabled]="isLoading || isLoadingReqDocs|| makeRecordViewOnly()" />
+                                }
+                                 <!-- -- download file ---  -->
+                                @if (item?.isAlreadyUploaded ) {
+                                <app-button [icon]="'fa-solid fa-download'" [classList]="'border-none'"
+                                    (onClick)="downloadFile(item?.fileDetails)"
+                                    [disabled]="isLoading || isLoadingReqDocs" />
+                                }
+                                }
+                                }@else{
+                                <div class="spinner-border spinner-border-sm" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                    }@empty {
+                    <tr class="font-12">
+                        <td colspan="2">No file selected</td>
+                    </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+
+
+    </div>
+</section>

@@ -1,0 +1,46 @@
+<div class="modal-header hstack justify-content-between bg-primary  m-2">
+    <h5 class="modal-title text-white" id="modal-basic-title">File Upload</h5>
+    <app-button [icon]="'fa-solid fa-xmark text-white cross-icon'" [classList]="'border-none'"
+        (onClick)="closeModal()" [disabled]="isUploadingAll"/>
+</div>
+
+<div class="modal-body">
+    <app-file-upload (selectedFiles)="onFilesSelecting($event)" [multiple]="true" [disabled]="isUploadingAll" />
+
+    @if (isUploadingAll) {
+        <div class="alert alert-warning p-1 mt-2">
+            <p class="mb-0 text-center text-12">Do not refresh the page or close this window during the upload. It may cause
+                data loss.</p>
+        </div>
+    }
+
+    @if (maxFileSelectionErrorMessage) {
+    <p class="error-msg">*{{maxFileSelectionErrorMessage}}</p>
+    }
+
+
+    <!-- ---- selected files ----  -->
+    <div class="files-section mt-3">
+        <p class="text-end selected-file-text">Selected Files:
+            <strong>
+                @if(selectedFiles && selectedFiles.length){
+                {{selectedFiles.length}}
+                }@else{
+                0
+                }</strong>
+        </p>
+        <app-file-upload-listing [selectedFiles]="selectedFiles" (deleteRowAttachment)="deleteRowAttachment($event)" />
+    </div>
+
+
+    <!-- ----- upload buttons ----  -->
+    <div class="d-flex justify-content-end align-items-center gap-2 pt-2">
+        <div class="line"></div>
+        <div class="d-flex align-items-center gap-2">
+            <app-button [label]="'Cancel'" [classList]="'btn-outline-danger  btn-sm w-6rem'" (onClick)="closeModal()"
+                [disabled]="isUploadingAll" />
+            <app-button [label]="'Upload'" [classList]="'btn-outline-primary  btn-sm w-6rem'" (onClick)="uploadFiles()"
+                [disabled]="isUploadingAll" [showSpinner]="isUploadingAll" />
+        </div>
+    </div>
+</div>

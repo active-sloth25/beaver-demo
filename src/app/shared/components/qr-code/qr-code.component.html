@@ -1,0 +1,4 @@
+<div class="d-flex flex-column align-items-center justify-content-center gap-1">
+    <a [href]="qrCodeDownloadLink" class=" text-center link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" download="qrcode">Download QR</a>
+    <qrcode [qrdata]="codeString()" [width]="width()" [errorCorrectionLevel]="'M'" [allowEmptyString]="true" (qrCodeURL)="onChangeURL($event)"></qrcode>
+</div>    
