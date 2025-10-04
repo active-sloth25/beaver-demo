@@ -25,8 +25,13 @@
   width: 300px;
 }
 
-.bg-grad{
-  background: linear-gradient(135deg, #a182ff26, #c0a6ff, #e0d4ff);
-
+.bg-grad {
+  background: linear-gradient(
+    135deg,
+    #8a172026, /* very light transparent base */
+    #b32a35,   /* medium shade */
+    #d94a55    /* lighter highlight */
+  );
 }
+
 

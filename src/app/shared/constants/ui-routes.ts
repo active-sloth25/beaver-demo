@@ -1,5 +1,5 @@
 export const MAIN_APP_UI_ROUTES = {
-  MAIN: 'beaver',
+  MAIN: 'hitech',
 };
 
 export const AUTHENTICATION_UI_ROUTES = {

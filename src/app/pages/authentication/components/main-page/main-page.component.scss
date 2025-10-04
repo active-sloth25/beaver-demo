@@ -20,10 +20,12 @@
   }
 }
 
-.bg-grad{
-  // background: linear-gradient(135deg, #8e66ff, #00c6ff, #0072ff);
-// background: linear-gradient(135deg, #8e66ff, #4a2c8c, #1a1a40);
-background: linear-gradient(135deg, #bda7ff, #d9c7ff, #f0eaff);
-
-  // background: linear-gradient(135deg, #8e66ff, #b388ff, #d1c4ff);
+.bg-grad {
+  background: linear-gradient(
+    135deg,
+    #c44b54,   /* lighter tone */
+    #a52c36,   /* medium tone */
+    #8a1720    /* base */
+  );
 }
+
